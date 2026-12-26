@@ -1,0 +1,32 @@
+name: Laravel feature tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [crm-pipeline, inventory-orders]
+        php: ['8.2', '8.3']
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, mbstring, openssl, curl, dom, xml, tokenizer, fileinfo
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict --no-check-lock
+      - run: composer install --no-interaction --prefer-dist
+      - run: find app bootstrap config database routes tests public -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: vendor/bin/phpunit

@@ -1,2 +1,24 @@
-# laravel-backend-portfolio
-Two Laravel API projects: CRM lead pipeline and inventory/order fulfillment, with authentication, validation, database transactions and feature tests.
+# Laravel Backend Portfolio
+
+Two standalone REST API demonstration applications prepared in December 2026, with AI-assisted implementation. They are portfolio exercises using fictional local data, not representations of previous client engagements or production deployments.
+
+| Project | Focus | What to review |
+| --- | --- | --- |
+| [CRM Pipeline](crm-pipeline/) | CRM, lead lifecycle and authorization | [Domain service](crm-pipeline/app/Services/LeadPipeline.php), [feature tests](crm-pipeline/tests/Feature/LeadPipelineTest.php) |
+| [Inventory Orders](inventory-orders/) | Inventory, order fulfillment and retry safety | [Order service](inventory-orders/app/Services/OrderService.php), [stock service](inventory-orders/app/Services/InventoryService.php), [feature tests](inventory-orders/tests/Feature/OrdersTest.php) |
+
+Both use Laravel 12, PHP 8.2+, Eloquent, Sanctum bearer tokens, request validation, database migrations and PHPUnit. SQLite is the default; MySQL configuration is also provided.
+
+## Run either application
+
+Open the project's README for exact installation steps, API examples and implementation notes. Each project has its own Composer manifest, database and routes, so install and run them independently.
+
+## Technical review
+
+- Authentication: per-device API tokens with expiry and revocation.
+- Authorization: every business query is scoped to the authenticated account.
+- Business rules: explicit lifecycle transitions and atomic database writes.
+- Robustness: bounded integer amounts, validation and conflict responses.
+- Verification: PHPUnit feature tests and a GitHub Actions matrix for PHP 8.2/8.3.
+
+The CI workflow installs dependencies from Composer and executes the tests. This source is a reviewable demonstration, not a production-ready service; production rollout would require an independently reviewed security configuration, distributed rate limiting, provisioning, observability, backups and concurrency tests against the chosen database.

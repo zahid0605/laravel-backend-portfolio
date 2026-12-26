@@ -1,0 +1,26 @@
+@base = http://localhost:8000
+@token = REPLACE_WITH_TOKEN
+
+### Login
+POST {{base}}/api/login
+Content-Type: application/json
+
+{"email":"demo@example.test","password":"REPLACE_WITH_LOCAL_DEMO_PASSWORD"}
+
+### Create lead
+POST {{base}}/api/leads
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"company":"Example Retail","contact_name":"Demo Contact","contact_email":"buyer@example.test","estimated_value_cents":45000}
+
+### Advance lead
+POST {{base}}/api/leads/1/transition
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"stage":"qualified","reason":"Confirmed requirements"}
+
+### Summary
+GET {{base}}/api/leads/summary
+Authorization: Bearer {{token}}

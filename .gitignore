@@ -1,0 +1,7 @@
+**/.env
+**/vendor/
+**/.phpunit.cache/
+**/database/*.sqlite
+**/database/*.sqlite-*
+**/storage/logs/*.log
+.DS_Store

@@ -1,0 +1,31 @@
+@base = http://localhost:8000
+@token = REPLACE_WITH_TOKEN
+
+### Login
+POST {{base}}/api/login
+Content-Type: application/json
+
+{"email":"demo@example.test","password":"REPLACE_WITH_LOCAL_DEMO_PASSWORD"}
+
+### Create product
+POST {{base}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"sku":"DEMO-001","name":"Demo Item","price_cents":1250,"stock":10}
+
+### Place order: repeat with same key to test retries
+POST {{base}}/api/orders
+Authorization: Bearer {{token}}
+Idempotency-Key: demo-order-001
+Content-Type: application/json
+
+{"items":[{"product_id":1,"quantity":3}]}
+
+### Cancel
+POST {{base}}/api/orders/1/cancel
+Authorization: Bearer {{token}}
+
+### Check movement ledger
+GET {{base}}/api/products/1/movements
+Authorization: Bearer {{token}}
