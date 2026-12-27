@@ -22,3 +22,7 @@ Open the project's README for exact installation steps, API examples and impleme
 - Verification: PHPUnit feature tests and a GitHub Actions matrix for PHP 8.2/8.3.
 
 The CI workflow installs dependencies from Composer and executes the tests. This source is a reviewable demonstration, not a production-ready service; production rollout would require an independently reviewed security configuration, distributed rate limiting, provisioning, observability, backups and concurrency tests against the chosen database.
+
+## Additional cross-language demo
+
+[LedgerMatch (Python / FastAPI)](python-ledgermatch/) — stateless invoice and payment CSV reconciliation, validation, exception reporting and a responsive web interface. New AI-assisted portfolio demonstration with 13 automated tests, using fictional records. This separate folder does not change the Laravel applications.
