@@ -26,3 +26,7 @@ The CI workflow installs dependencies from Composer and executes the tests. This
 ## Additional cross-language demo
 
 [LedgerMatch (Python / FastAPI)](python-ledgermatch/) — stateless invoice and payment CSV reconciliation, validation, exception reporting and a responsive web interface. New AI-assisted portfolio demonstration with 13 automated tests, using fictional records. This separate folder does not change the Laravel applications.
+
+## SupportFlow (TypeScript / Node.js)
+
+[SupportFlow](supportflow/) is a newly built support-ticket routing demo with a deterministic browser engine, optional local Ollama model integration, bounded HTTP JSON API and 13 automated tests. Model integration is tested with simulated responses; live inference requires local Ollama. [Static demo sources](docs/) include a Python WebAssembly version of LedgerMatch and TypeScript browser demo. GitHub Pages can publish the `main` branch's `/docs` directory. [Render blueprint](render.yaml) provides a free FastAPI web-service configuration; it does not itself provision a service.
