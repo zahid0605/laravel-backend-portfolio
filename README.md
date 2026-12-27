@@ -30,3 +30,11 @@ The CI workflow installs dependencies from Composer and executes the tests. This
 ## SupportFlow (TypeScript / Node.js)
 
 [SupportFlow](supportflow/) is a newly built support-ticket routing demo with a deterministic browser engine, optional local Ollama model integration, bounded HTTP JSON API and 13 automated tests. Model integration is tested with simulated responses; live inference requires local Ollama. [Static demo sources](docs/) include a Python WebAssembly version of LedgerMatch and TypeScript browser demo. GitHub Pages can publish the `main` branch's `/docs` directory. [Render blueprint](render.yaml) provides a free FastAPI web-service configuration; it does not itself provision a service.
+
+## Live portfolio demonstrations
+
+- [Engineering portfolio](https://zahid0605.github.io/laravel-backend-portfolio/)
+- [LedgerMatch Python browser demo](https://zahid0605.github.io/laravel-backend-portfolio/ledgermatch/) — executes the same Python reconciliation engine using WebAssembly. First run downloads the pinned Pyodide runtime; no CSV data is sent to an API.
+- [SupportFlow TypeScript browser demo](https://zahid0605.github.io/laravel-backend-portfolio/supportflow/) — deterministic classification; local Ollama adapter is separate and not invoked by the static demo.
+
+Both live browser demonstrations have been exercised with fictional sample data. The Laravel projects and local FastAPI/Node APIs are separately runnable source examples, not hosted APIs on Pages.
