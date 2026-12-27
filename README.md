@@ -37,4 +37,12 @@ The CI workflow installs dependencies from Composer and executes the tests. This
 - [LedgerMatch Python browser demo](https://zahid0605.github.io/laravel-backend-portfolio/ledgermatch/) — executes the same Python reconciliation engine using WebAssembly. First run downloads the pinned Pyodide runtime; no CSV data is sent to an API.
 - [SupportFlow TypeScript browser demo](https://zahid0605.github.io/laravel-backend-portfolio/supportflow/) — deterministic classification; local Ollama adapter is separate and not invoked by the static demo.
 
-Both live browser demonstrations have been exercised with fictional sample data. The Laravel projects and local FastAPI/Node APIs are separately runnable source examples, not hosted APIs on Pages.
+Both live browser demonstrations have been exercised with fictional sample data. The Laravel projects and local Node API are separately runnable source examples, not hosted APIs on Pages.
+
+### Live LedgerMatch FastAPI service
+
+- [Live web application](https://zahid-ledgermatch-demo.onrender.com/)
+- [Interactive REST API documentation](https://zahid-ledgermatch-demo.onrender.com/docs)
+- [Health endpoint](https://zahid-ledgermatch-demo.onrender.com/health)
+
+The FastAPI app is hosted on Render's Free compute plan. First request after inactivity can take longer; use only fictional or redacted data. The application performs stateless server-side reconciliation; no application database is required.
